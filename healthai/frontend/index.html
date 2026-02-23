@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthAI — Disease Prediction System</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f2544;
+      --navy-mid: #1a3a5c;
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --blue-pale: #dbeafe;
+      --blue-faint: #f0f7ff;
+      --teal: #0d9488;
+      --green: #16a34a;
+      --green-pale: #dcfce7;
+      --orange: #d97706;
+      --orange-pale: #fef3c7;
+      --red: #dc2626;
+      --red-pale: #fee2e2;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(15,37,68,0.1);
+      --shadow-lg: 0 12px 48px rgba(15,37,68,0.15);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      min-height: 100vh;
+    }
+
+    #root { min-height: 100vh; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gray-100); }
+    ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+
+    .fade-in { animation: fadeIn 0.4s ease forwards; }
+    .slide-in { animation: slideIn 0.3s ease forwards; }
+
+    /* Layout */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-logo {
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: white;
+      letter-spacing: 0.3px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 12px 8px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+      margin-bottom: 2px;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.9);
+    }
+
+    .nav-item.active {
+      background: rgba(37,99,235,0.25);
+      color: white;
+      border-left: 3px solid var(--blue-light);
+    }
+
+    .nav-item-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .user-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .user-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { color: white; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { color: rgba(255,255,255,0.4); font-size: 11px; text-transform: capitalize; }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.4);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .logout-btn:hover { color: var(--red); }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      margin-left: 260px;
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+
+    .btn-outline {
+      background: white;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--blue-faint); }
+
+    .btn-danger {
+      background: var(--red-pale);
+      color: var(--red);
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--red); color: white; }
+
+    .btn-sm { padding: 6px 14px; font-size: 12px; }
+    .btn-lg { padding: 13px 28px; font-size: 15px; }
+    .btn-full { width: 100%; }
+
+    /* Inputs */
+    .form-group { margin-bottom: 18px; }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray-800);
+      background: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .form-textarea { resize: vertical; min-height: 100px; }
+
+    .form-hint { font-size: 12px; color: var(--gray-400); margin-top: 4px; }
+
+    /* Symptom input */
+    .symptom-input-area {
+      position: relative;
+    }
+
+    .symptom-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .symptom-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: var(--blue-pale);
+      color: var(--blue);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .symptom-tag-remove {
+      background: none;
+      border: none;
+      color: var(--blue);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      opacity: 0.6;
+      padding: 0;
+    }
+    .symptom-tag-remove:hover { opacity: 1; }
+
+    .autocomplete-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0; right: 0;
+      background: white;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .autocomplete-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--gray-700);
+      transition: background 0.15s;
+    }
+    .autocomplete-item:hover { background: var(--blue-faint); color: var(--blue); }
+
+    /* Severity badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-low { background: var(--green-pale); color: var(--green); }
+    .badge-medium { background: var(--orange-pale); color: var(--orange); }
+    .badge-high { background: var(--red-pale); color: var(--red); }
+    .badge-blue { background: var(--blue-pale); color: var(--blue); }
+    .badge-gray { background: var(--gray-100); color: var(--gray-500); }
+
+    /* Prediction result cards */
+    .prediction-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      margin-bottom: 16px;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .prediction-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--blue-faint);
+    }
+
+    .prediction-rank {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .prediction-disease {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .confidence-bar-wrap {
+      margin-top: 8px;
+    }
+
+    .confidence-bar-track {
+      height: 6px;
+      background: var(--gray-200);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .confidence-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+
+    /* Emergency alert */
+    .emergency-alert {
+      background: var(--red-pale);
+      border: 2px solid var(--red);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .emergency-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .emergency-title {
+      font-weight: 700;
+      color: var(--red);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .emergency-text {
+      font-size: 13px;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    /* Stat cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-top: 4px;
+    }
+
+    .stat-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 16px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gray-500);
+      font-weight: 600;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--gray-700);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--gray-50); }
+
+    /* Auth pages */
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--navy) 0%, #0d3060 50%, #0a1628 100%);
+      padding: 24px;
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .auth-logo-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 12px;
+    }
+
+    .auth-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle { font-size: 14px; color: var(--gray-500); }
+
+    .role-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--gray-100);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .role-tab {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      background: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--gray-500);
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .role-tab.active {
+      background: white;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .divider {
+      text-align: center;
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0; right: 0;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .divider span {
+      position: relative;
+      background: white;
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    /* Loading */
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .spinner-dark {
+      border: 2px solid var(--gray-200);
+      border-top-color: var(--blue);
+    }
+
+    /* Page header */
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .page-subtitle { font-size: 14px; color: var(--gray-500); }
+
+    /* Disclaimer banner */
+    .disclaimer-banner {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #78350f;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* Symptom match visualization */
+    .match-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .match-chip {
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .match-chip-matched { background: var(--green-pale); color: var(--green); }
+    .match-chip-unmatched { background: var(--gray-100); color: var(--gray-400); text-decoration: line-through; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--gray-200);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -20px;
+      top: 4px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+
+    /* Error/info messages */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .alert-error { background: var(--red-pale); color: #7f1d1d; border: 1px solid #fca5a5; }
+    .alert-success { background: var(--green-pale); color: #14532d; border: 1px solid #86efac; }
+    .alert-info { background: var(--blue-pale); color: #1e3a5f; border: 1px solid #93c5fd; }
+
+    /* Precautions list */
+    .precautions-list {
+      list-style: none;
+    }
+
+    .precautions-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--gray-700);
+    }
+
+    .precautions-list li:last-child { border-bottom: none; }
+    .prec-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Grid layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; padding: 20px 16px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef, createContext, useContext } = React;
+
+// ─────────────────────────────────────────────────────────────
+// API Layer
+// ─────────────────────────────────────────────────────────────
+const API_BASE = 'http://localhost:5000/api';
+
+const api = {
+  async request(method, path, body = null) {
+    const token = localStorage.getItem('healthai_token');
+    const opts = {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+    };
+    if (token) opts.headers['Authorization'] = `Bearer ${token}`;
+    if (body) opts.body = JSON.stringify(body);
+    
+    const res = await fetch(`${API_BASE}${path}`, opts);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data;
+  },
+  get: (path) => api.request('GET', path),
+  post: (path, body) => api.request('POST', path, body),
+  put: (path, body) => api.request('PUT', path, body),
+};
+
+// ─────────────────────────────────────────────────────────────
+// Auth Context
+// ─────────────────────────────────────────────────────────────
+const AuthContext = createContext(null);
+
+function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const stored = localStorage.getItem('healthai_user');
+    const token = localStorage.getItem('healthai_token');
+    if (stored && token) {
+      setUser(JSON.parse(stored));
+    }
+    setLoading(false);
+  }, []);
+
+  const login = async (email, password) => {
+    const data = await api.post('/auth/login', { email, password });
+    localStorage.setItem('healthai_token', data.token);
+    localStorage.setItem('healthai_user', JSON.stringify(data.user));
+    setUser(data.user);
+    return data.user;
+  };
+
+  const register = async (formData) => {
+    const data = await api.post('/auth/register', formData);
+    localStorage.setItem('healthai_token', data.token);
+    localStorage.setItem('healthai_user', JSON.stringify(data.user));
+    setUser(data.user);
+    return data.user;
+  };
+
+  const logout = async () => {
+    try { await api.post('/auth/logout', {}); } catch {}
+    localStorage.removeItem('healthai_token');
+    localStorage.removeItem('healthai_user');
+    setUser(null);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+const useAuth = () => useContext(AuthContext);
+
+// ─────────────────────────────────────────────────────────────
+// Icons (inline SVG via emoji + text for simplicity)
+// ─────────────────────────────────────────────────────────────
+const Icons = {
+  stethoscope: '🩺',
+  predict: '🔬',
+  history: '📋',
+  doctor: '👨‍⚕️',
+  patient: '👤',
+  dashboard: '📊',
+  logout: '→',
+  emergency: '🚨',
+  pdf: '📄',
+  email: '📧',
+  check: '✓',
+  x: '✕',
+  arrow: '→',
+  brain: '🧠',
+  shield: '🛡',
+  warning: '⚠️',
+  home: '🏠',
+  hospital: '🏥',
+  medicine: '💊',
+  heart: '❤️',
+  chart: '📈',
+  review: '👁',
+  clock: '🕐',
+};
+
+// ─────────────────────────────────────────────────────────────
+// Severity Badge Component
+// ─────────────────────────────────────────────────────────────
+function SeverityBadge({ severity }) {
+  const classes = {
+    'Low': 'badge-low',
+    'Medium': 'badge-medium',
+    'High': 'badge-high',
+  };
+  const dots = { 'Low': '🟢', 'Medium': '🟡', 'High': '🔴' };
+  return (
+    <span className={`badge ${classes[severity] || 'badge-gray'}`}>
+      {dots[severity]} {severity}
+    </span>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Symptom Autocomplete Input
+// ─────────────────────────────────────────────────────────────
+function SymptomInput({ value, onChange, onAdd, placeholder }) {
+  const [suggestions, setSuggestions] = useState([]);
+  const [showDrop, setShowDrop] = useState(false);
+  const inputRef = useRef(null);
+
+  const search = useCallback(async (q) => {
+    if (!q || q.length < 2) { setSuggestions([]); return; }
+    try {
+      const data = await api.get(`/symptoms/search?q=${encodeURIComponent(q)}&limit=8`);
+      setSuggestions(data.symptoms || []);
+      setShowDrop(true);
+    } catch {}
+  }, []);
+
+  const handleChange = (e) => {
+    onChange(e.target.value);
+    search(e.target.value);
+  };
+
+  const handleSelect = (sym) => {
+    onAdd(sym);
+    onChange('');
+    setSuggestions([]);
+    setShowDrop(false);
+    inputRef.current?.focus();
+  };
+
+  const handleKey = (e) => {
+    if (e.key === 'Enter' && value.trim()) {
+      if (suggestions.length > 0) handleSelect(suggestions[0]);
+      else { onAdd(value.trim()); onChange(''); setSuggestions([]); }
+      e.preventDefault();
+    }
+    if (e.key === 'Escape') { setSuggestions([]); setShowDrop(false); }
+  };
+
+  return (
+    <div className="symptom-input-area">
+      <input
+        ref={inputRef}
+        className="form-input"
+        value={value}
+        onChange={handleChange}
+        onKeyDown={handleKey}
+        onFocus={() => suggestions.length > 0 && setShowDrop(true)}
+        onBlur={() => setTimeout(() => setShowDrop(false), 150)}
+        placeholder={placeholder || "Type symptom and press Enter..."}
+        autoComplete="off"
+      />
+      {showDrop && suggestions.length > 0 && (
+        <div className="autocomplete-dropdown">
+          {suggestions.map(sym => (
+            <div key={sym} className="autocomplete-item" onMouseDown={() => handleSelect(sym)}>
+              🔍 {sym.charAt(0).toUpperCase() + sym.slice(1)}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Confidence Bar
+// ─────────────────────────────────────────────────────────────
+function ConfidenceBar({ value, label }) {
+  return (
+    <div className="confidence-bar-wrap">
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--gray-500)', marginBottom: 4 }}>
+        <span>{label || 'Confidence'}</span>
+        <span style={{ fontWeight: 600, color: 'var(--navy)' }}>{value}%</span>
+      </div>
+      <div className="confidence-bar-track">
+        <div className="confidence-bar-fill" style={{ width: `${value}%` }} />
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Prediction Result Display
+// ─────────────────────────────────────────────────────────────
+function PredictionResult({ result, reportId, onDownloadPDF, onEmailReport }) {
+  const { predictions, severity, emergency_alert, emergency_symptoms, explanation, input_symptoms } = result;
+  const [downloading, setDownloading] = useState(false);
+  const [emailing, setEmailing] = useState(false);
+  const [emailMsg, setEmailMsg] = useState('');
+
+  const handlePDF = async () => {
+    setDownloading(true);
+    try {
+      const token = localStorage.getItem('healthai_token');
+      const res = await fetch(`${API_BASE}/report/${reportId}/pdf`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `HealthAI_Report_${reportId}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      alert('PDF download failed: ' + err.message);
+    }
+    setDownloading(false);
+  };
+
+  const handleEmail = async () => {
+    setEmailing(true);
+    try {
+      const data = await api.post(`/report/${reportId}/email`, {});
+      setEmailMsg(data.message || 'Email sent!');
+    } catch (err) {
+      setEmailMsg('Email failed: ' + err.message);
+    }
+    setEmailing(false);
+    setTimeout(() => setEmailMsg(''), 4000);
+  };
+
+  const top = predictions[0];
+
+  return (
+    <div className="fade-in">
+      {/* Emergency Alert */}
+      {emergency_alert && (
+        <div className="emergency-alert">
+          <span className="emergency-icon">🚨</span>
+          <div>
+            <div className="emergency-title">Emergency Alert — Seek Immediate Medical Attention</div>
+            <div className="emergency-text">
+              Based on your symptoms, this may require urgent medical care.
+              {emergency_symptoms?.length > 0 && (
+                <> Warning signs: <strong>{emergency_symptoms.join(', ')}</strong></>
+              )}
+              <br/><strong>Please call emergency services or visit an emergency room immediately.</strong>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Top Prediction Summary */}
+      <div className="card" style={{ marginBottom: 16, background: 'linear-gradient(135deg, #f0f7ff 0%, #e8f5e9 100%)', borderColor: 'var(--blue-pale)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+          <div>
+            <div style={{ fontSize: 12, color: 'var(--gray-500)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '1px' }}>Primary Prediction</div>
+            <div style={{ fontFamily: 'DM Serif Display, serif', fontSize: 26, color: 'var(--navy)' }}>{top.disease}</div>
+            <div style={{ marginTop: 8, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              <SeverityBadge severity={severity} />
+              <span className="badge badge-blue">Confidence: {top.confidence}%</span>
+              <span className="badge badge-gray">Match: {top.symptom_coverage}%</span>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button className="btn btn-primary btn-sm" onClick={handlePDF} disabled={downloading}>
+              {downloading ? <div className="spinner" style={{ width: 14, height: 14 }} /> : '📄'} 
+              {downloading ? 'Generating...' : 'Download PDF'}
+            </button>
+            <button className="btn btn-outline btn-sm" onClick={handleEmail} disabled={emailing}>
+              {emailing ? <div className="spinner spinner-dark" style={{ width: 14, height: 14 }} /> : '📧'}
+              {emailing ? 'Sending...' : 'Email Report'}
+            </button>
+          </div>
+        </div>
+        {emailMsg && (
+          <div className={`alert ${emailMsg.includes('failed') || emailMsg.includes('Failed') ? 'alert-error' : 'alert-success'}`} style={{ marginTop: 12, marginBottom: 0 }}>
+            {emailMsg}
+          </div>
+        )}
+        <div style={{ marginTop: 16 }}>
+          <ConfidenceBar value={top.confidence} />
+        </div>
+      </div>
+
+      {/* AI Explanation */}
+      {explanation && (
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div className="card-header" style={{ paddingBottom: 12 }}>
+            <span className="card-title" style={{ fontSize: 15 }}>🧠 AI Explanation — Why this prediction?</span>
+          </div>
+          <p style={{ fontSize: 13, color: 'var(--gray-600)', lineHeight: 1.7, marginBottom: 12 }}>
+            {explanation.confidence_text} {explanation.reasoning}
+          </p>
+          {explanation.key_symptoms?.length > 0 && (
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray-500)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.8px' }}>Key Symptoms That Influenced Prediction</div>
+              <div className="match-chips">
+                {explanation.key_symptoms.map(s => (
+                  <span key={s} className="match-chip match-chip-matched">✓ {s}</span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Top 3 Predictions */}
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card-header">
+          <span className="card-title">Top 3 Disease Predictions</span>
+          <span className="badge badge-blue">{predictions.length} results</span>
+        </div>
+        {predictions.slice(0, 3).map((pred, i) => (
+          <div key={i} className="prediction-card">
+            <div className="prediction-card-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div className="prediction-rank">{i + 1}</div>
+                <div>
+                  <div className="prediction-disease">{pred.disease}</div>
+                  <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
+                    <SeverityBadge severity={pred.severity} />
+                    <span className="badge badge-gray">{pred.home_care ? '🏠 Home Care' : '🏥 Doctor Visit'}</span>
+                  </div>
+                </div>
+              </div>
+              <span className="badge badge-blue" style={{ fontSize: 14, padding: '6px 14px' }}>{pred.confidence}%</span>
+            </div>
+            <div style={{ padding: '16px 20px' }}>
+              <ConfidenceBar value={pred.confidence} label="Prediction Confidence" />
+              
+              {pred.matched_symptoms?.length > 0 && (
+                <div style={{ marginTop: 12 }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray-500)', marginBottom: 6 }}>MATCHED SYMPTOMS</div>
+                  <div className="match-chips">
+                    {pred.matched_symptoms.map(s => (
+                      <span key={s} className="match-chip match-chip-matched">{s}</span>
+                    ))}
+                    {input_symptoms?.filter(s => !pred.matched_symptoms.includes(s)).map(s => (
+                      <span key={s} className="match-chip match-chip-unmatched">{s}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {i === 0 && pred.precautions?.length > 0 && (
+                <div style={{ marginTop: 16 }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray-500)', marginBottom: 8 }}>RECOMMENDED PRECAUTIONS</div>
+                  <ul className="precautions-list">
+                    {pred.precautions.slice(0, 4).map((p, j) => (
+                      <li key={j}>
+                        <span className="prec-icon">💊</span>
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {i === 0 && pred.emergency_signs?.length > 0 && (
+                <div style={{ marginTop: 12, padding: '10px 14px', background: 'var(--red-pale)', borderRadius: 8, fontSize: 12, color: '#7f1d1d' }}>
+                  ⚠️ <strong>Seek immediate care if:</strong> {pred.emergency_signs.join(', ')}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Disclaimer */}
+      <div className="disclaimer-banner">
+        ⚠️ <strong>Medical Disclaimer:</strong> This system is a decision-support tool and does NOT replace professional medical diagnosis. 
+        The predictions are based on symptom patterns and should be confirmed by a qualified healthcare professional.
+        <strong> Always consult a doctor before making medical decisions.</strong>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Predict Page
+// ─────────────────────────────────────────────────────────────
+function PredictPage() {
+  const [mode, setMode] = useState('text'); // 'text' | 'symptoms'
+  const [rawText, setRawText] = useState('');
+  const [symptoms, setSymptoms] = useState([]);
+  const [symInput, setSymInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [result, setResult] = useState(null);
+  const [reportId, setReportId] = useState('');
+
+  const exampleTexts = [
+    "I have high fever, severe headache, body aches and extreme fatigue for 3 days",
+    "feeling very tired, gaining weight, hair falling out, always cold",
+    "chest pain radiating to left arm, shortness of breath, sweating",
+    "burning when urinating, frequent need to urinate, cloudy urine",
+  ];
+
+  const addSymptom = (sym) => {
+    if (!symptoms.includes(sym.toLowerCase())) {
+      setSymptoms(prev => [...prev, sym.toLowerCase()]);
+    }
+  };
+
+  const removeSymptom = (sym) => {
+    setSymptoms(prev => prev.filter(s => s !== sym));
+  };
+
+  const handlePredict = async () => {
+    setError('');
+    setResult(null);
+    
+    if (mode === 'text' && !rawText.trim()) {
+      setError('Please describe your symptoms.'); return;
+    }
+    if (mode === 'symptoms' && symptoms.length === 0) {
+      setError('Please add at least one symptom.'); return;
+    }
+
+    setLoading(true);
+    try {
+      const payload = mode === 'text'
+        ? { raw_symptoms: rawText }
+        : { symptoms, raw_symptoms: symptoms.join(', ') };
+      
+      const data = await api.post('/predict', payload);
+      setResult(data.prediction);
+      setReportId(data.report_id);
+    } catch (err) {
+      setError(err.message);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div className="fade-in">
+      <div className="page-header">
+        <h1 className="page-title">🔬 Disease Prediction</h1>
+        <p className="page-subtitle">Describe your symptoms to get an AI-powered disease prediction</p>
+      </div>
+
+      <div className="disclaimer-banner">
+        ⚠️ <strong>Medical Disclaimer:</strong> This is an AI decision-support tool only. It does NOT replace professional medical diagnosis. Always consult a qualified doctor.
+      </div>
+
+      {!result ? (
+        <div className="card">
+          {/* Mode Toggle */}
+          <div className="role-tabs" style={{ marginBottom: 24 }}>
+            <button className={`role-tab ${mode === 'text' ? 'active' : ''}`} onClick={() => setMode('text')}>
+              📝 Describe in Text
+            </button>
+            <button className={`role-tab ${mode === 'symptoms' ? 'active' : ''}`} onClick={() => setMode('symptoms')}>
+              🏷 Select Symptoms
+            </button>
+          </div>
+
+          {mode === 'text' ? (
+            <div>
+              <div className="form-group">
+                <label className="form-label">Describe Your Symptoms</label>
+                <textarea
+                  className="form-textarea"
+                  style={{ minHeight: 120 }}
+                  value={rawText}
+                  onChange={e => setRawText(e.target.value)}
+                  placeholder="e.g. I have been having high fever, severe headache, body aches and extreme fatigue for the past 3 days..."
+                />
+                <p className="form-hint">Write in plain language — our AI will extract and analyze the symptoms automatically.</p>
+              </div>
+
+              <div style={{ marginBottom: 20 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray-500)', marginBottom: 8 }}>TRY AN EXAMPLE</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {exampleTexts.map((ex, i) => (
+                    <button key={i} className="btn btn-outline btn-sm"
+                      onClick={() => setRawText(ex)}
+                      style={{ fontSize: 11, maxWidth: 280, whiteSpace: 'normal', textAlign: 'left', height: 'auto', lineHeight: 1.4 }}>
+                      {ex.length > 60 ? ex.substring(0, 57) + '...' : ex}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className="form-group">
+                <label className="form-label">Search & Add Symptoms</label>
+                <SymptomInput
+                  value={symInput}
+                  onChange={setSymInput}
+                  onAdd={addSymptom}
+                  placeholder="Type symptom name and press Enter or select from suggestions..."
+                />
+                <p className="form-hint">Start typing a symptom name. Use autocomplete to find exact matches.</p>
+              </div>
+
+              {symptoms.length > 0 && (
+                <div style={{ marginBottom: 16 }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray-500)', marginBottom: 8 }}>
+                    SELECTED SYMPTOMS ({symptoms.length})
+                  </div>
+                  <div className="symptom-tags">
+                    {symptoms.map(sym => (
+                      <span key={sym} className="symptom-tag">
+                        {sym}
+                        <button className="symptom-tag-remove" onClick={() => removeSymptom(sym)}>×</button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {error && <div className="alert alert-error">{error}</div>}
+
+          <button
+            className="btn btn-primary btn-lg btn-full"
+            onClick={handlePredict}
+            disabled={loading}
+          >
+            {loading ? (
+              <><div className="spinner" /> Analyzing symptoms...</>
+            ) : (
+              <> 🔬 Predict Disease</>
+            )}
+          </button>
+        </div>
+      ) : (
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+            <div>
+              <div style={{ fontSize: 12, color: 'var(--gray-400)', marginBottom: 2 }}>Report ID: {reportId}</div>
+              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 20, color: 'var(--navy)' }}>Prediction Results</h2>
+            </div>
+            <button className="btn btn-outline" onClick={() => { setResult(null); setRawText(''); setSymptoms([]); }}>
+              ← New Prediction
+            </button>
+          </div>
+
+          <PredictionResult result={result} reportId={reportId} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// History Page
+// ─────────────────────────────────────────────────────────────
+function HistoryPage() {
+  const [history, setHistory] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState(null);
+  const [detail, setDetail] = useState(null);
+
+  useEffect(() => {
+    api.get('/history')
+      .then(d => setHistory(d.history))
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
+
+  const loadDetail = async (reportId) => {
+    try {
+      const d = await api.get(`/report/${reportId}`);
+      setDetail(d);
+      setSelected(reportId);
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  const downloadPDF = async (reportId) => {
+    try {
+      const token = localStorage.getItem('healthai_token');
+      const res = await fetch(`${API_BASE}/report/${reportId}/pdf`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `HealthAI_${reportId}.pdf`; a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) { alert('Download failed: ' + err.message); }
+  };
+
+  if (loading) return (
+    <div style={{ display: 'flex', justifyContent: 'center', padding: 60 }}>
+      <div className="spinner spinner-dark" style={{ width: 32, height: 32 }} />
+    </div>
+  );
+
+  return (
+    <div className="fade-in">
+      <div className="page-header">
+        <h1 className="page-title">📋 Prediction History</h1>
+        <p className="page-subtitle">Timeline of all your past disease predictions</p>
+      </div>
+
+      {selected && detail ? (
+        <div>
+          <button className="btn btn-outline" style={{ marginBottom: 20 }} onClick={() => { setSelected(null); setDetail(null); }}>
+            ← Back to History
+          </button>
+          <div className="card" style={{ marginBottom: 16 }}>
+            <div className="card-header">
+              <span className="card-title">Report: {detail.report_id}</span>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <SeverityBadge severity={detail.severity} />
+                <span className={`badge ${detail.doctor_status === 'confirmed' ? 'badge-low' : detail.doctor_status === 'rejected' ? 'badge-high' : 'badge-gray'}`}>
+                  {detail.doctor_status === 'confirmed' ? '✓ Confirmed' : detail.doctor_status === 'rejected' ? '✕ Rejected' : '⏳ Pending Review'}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid-2" style={{ marginBottom: 16 }}>
+              <div>
+                <div style={{ fontSize: 11, color: 'var(--gray-400)', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 4 }}>Symptoms Reported</div>
+                <p style={{ fontSize: 13, color: 'var(--gray-600)' }}>{detail.raw_symptoms}</p>
+              </div>
+              <div>
+                <div style={{ fontSize: 11, color: 'var(--gray-400)', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 4 }}>Top Diagnosis</div>
+                <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--navy)' }}>{detail.top_disease}</p>
+                <p style={{ fontSize: 12, color: 'var(--gray-400)' }}>Confidence: {detail.top_confidence}%</p>
+              </div>
+            </div>
+
+            {detail.doctor_notes && (
+              <div style={{ background: 'var(--blue-pale)', borderRadius: 8, padding: '12px 16px', marginTop: 12 }}>
+                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--blue)', marginBottom: 4 }}>DOCTOR'S NOTES</div>
+                <p style={{ fontSize: 13, color: 'var(--gray-700)' }}>{detail.doctor_notes}</p>
+              </div>
+            )}
+
+            <div style={{ marginTop: 16 }}>
+              <button className="btn btn-primary btn-sm" onClick={() => downloadPDF(detail.report_id)}>
+                📄 Download PDF Report
+              </button>
+            </div>
+          </div>
+
+          {detail.all_predictions?.length > 0 && (
+            <div className="card">
+              <div className="card-header"><span className="card-title">Detailed Predictions</span></div>
+              {detail.all_predictions.slice(0, 3).map((p, i) => (
+                <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: i < 2 ? '1px solid var(--gray-100)' : 'none' }}>
+                  <div>
+                    <span style={{ fontWeight: 600, color: 'var(--navy)' }}>#{i+1} {p.disease}</span>
+                    <div style={{ marginTop: 4 }}><SeverityBadge severity={p.severity} /></div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontFamily: 'DM Serif Display, serif', fontSize: 22, color: 'var(--blue)' }}>{p.confidence}%</div>
+                    <div style={{ fontSize: 11, color: 'var(--gray-400)' }}>confidence</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div>
+          {history.length === 0 ? (
+            <div className="card" style={{ textAlign: 'center', padding: '48px 24px' }}>
+              <div style={{ fontSize: 48, marginBottom: 12 }}>📋</div>
+              <h3 style={{ fontFamily: 'DM Serif Display, serif', color: 'var(--navy)', marginBottom: 8 }}>No Predictions Yet</h3>
+              <p style={{ color: 'var(--gray-500)', fontSize: 14 }}>Your prediction history will appear here. Start by entering your symptoms.</p>
+            </div>
+          ) : (
+            <div className="card">
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Report ID</th>
+                      <th>Top Diagnosis</th>
+                      <th>Confidence</th>
+                      <th>Severity</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {history.map(h => (
+                      <tr key={h.report_id}>
+                        <td style={{ fontSize: 12, color: 'var(--gray-400)' }}>
+                          {new Date(h.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                        </td>
+                        <td><code style={{ fontSize: 11, background: 'var(--gray-100)', padding: '2px 6px', borderRadius: 4 }}>{h.report_id}</code></td>
+                        <td style={{ fontWeight: 600 }}>{h.top_disease}</td>
+                        <td>{h.top_confidence}%</td>
+                        <td><SeverityBadge severity={h.severity} /></td>
+                        <td>
+                          <span className={`badge ${h.doctor_status === 'confirmed' ? 'badge-low' : h.doctor_status === 'rejected' ? 'badge-high' : 'badge-gray'}`}>
+                            {h.doctor_status === 'confirmed' ? '✓ Confirmed' : h.doctor_status === 'rejected' ? '✕ Rejected' : '⏳ Pending'}
+                          </span>
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            <button className="btn btn-outline btn-sm" onClick={() => loadDetail(h.report_id)}>View</button>
+                            <button className="btn btn-sm" style={{ background: 'var(--gray-100)', color: 'var(--gray-600)' }} onClick={() => downloadPDF(h.report_id)}>PDF</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Patient Dashboard
+// ─────────────────────────────────────────────────────────────
+function PatientDashboard({ user, setPage }) {
+  const [stats, setStats] = useState({ total: 0, pending: 0, high: 0, confirmed: 0 });
+  const [recent, setRecent] = useState([]);
+
+  useEffect(() => {
+    api.get('/history?per_page=5').then(d => {
+      setRecent(d.history.slice(0, 5));
+      const total = d.total;
+      const pending = d.history.filter(h => h.doctor_status === 'pending').length;
+      const high = d.history.filter(h => h.severity === 'High').length;
+      const confirmed = d.history.filter(h => h.doctor_status === 'confirmed').length;
+      setStats({ total, pending, high, confirmed });
+    }).catch(console.error);
+  }, []);
+
+  return (
+    <div className="fade-in">
+      <div className="page-header">
+        <h1 className="page-title">Welcome back, {user.full_name.split(' ')[0]} 👋</h1>
+        <p className="page-subtitle">Your personal health prediction dashboard</p>
+      </div>
+
+      <div className="disclaimer-banner">
+        🛡 <strong>Remember:</strong> AI predictions are for informational purposes only. Always consult a qualified doctor for medical advice.
+      </div>
+
+      <div className="stats-grid">
+        {[
+          { label: 'Total Predictions', value: stats.total, icon: '🔬' },
+          { label: 'Pending Reviews', value: stats.pending, icon: '⏳' },
+          { label: 'High Severity Cases', value: stats.high, icon: '🔴' },
+          { label: 'Doctor Confirmed', value: stats.confirmed, icon: '✅' },
+        ].map((s, i) => (
+          <div key={i} className="stat-card">
+            <div className="stat-icon">{s.icon}</div>
+            <div className="stat-value">{s.value}</div>
+            <div className="stat-label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid-2">
+        <div className="card">
+          <div className="card-header">
+            <span className="card-title">Recent Predictions</span>
+            <button className="btn btn-outline btn-sm" onClick={() => setPage('history')}>View All</button>
+          </div>
+          {recent.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '24px', color: 'var(--gray-400)' }}>
+              <div style={{ fontSize: 32, marginBottom: 8 }}>🔬</div>
+              <p style={{ fontSize: 13 }}>No predictions yet</p>
+              <button className="btn btn-primary btn-sm" style={{ marginTop: 12 }} onClick={() => setPage('predict')}>
+                Make First Prediction
+              </button>
+            </div>
+          ) : (
+            <div className="timeline">
+              {recent.map((h, i) => (
+                <div key={h.report_id} className="timeline-item">
+                  <div className="timeline-dot" style={{ background: h.severity === 'High' ? 'var(--red)' : h.severity === 'Medium' ? 'var(--orange)' : 'var(--green)' }} />
+                  <div style={{ marginBottom: 2, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ fontWeight: 600, fontSize: 14 }}>{h.top_disease}</span>
+                    <SeverityBadge severity={h.severity} />
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--gray-400)' }}>
+                    {new Date(h.created_at).toLocaleDateString()} • {h.top_confidence}% confidence
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="card">
+          <div className="card-header"><span className="card-title">Quick Actions</span></div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {[
+              { icon: '🔬', label: 'New Prediction', desc: 'Analyze your symptoms', page: 'predict', primary: true },
+              { icon: '📋', label: 'View History', desc: 'Past predictions timeline', page: 'history' },
+              { icon: '👤', label: 'My Profile', desc: 'Update your information', page: 'profile' },
+            ].map(a => (
+              <button key={a.page}
+                className={`btn ${a.primary ? 'btn-primary' : 'btn-outline'}`}
+                style={{ justifyContent: 'flex-start', gap: 12, height: 'auto', padding: '12px 16px' }}
+                onClick={() => setPage(a.page)}>
+                <span style={{ fontSize: 20 }}>{a.icon}</span>
+                <div style={{ textAlign: 'left' }}>
+                  <div style={{ fontWeight: 600 }}>{a.label}</div>
+                  <div style={{ fontSize: 11, opacity: 0.7 }}>{a.desc}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Doctor Dashboard
+// ─────────────────────────────────────────────────────────────
+function DoctorDashboard({ user }) {
+  const [stats, setStats] = useState({});
+  const [reviews, setReviews] = useState([]);
+  const [selectedReview, setSelectedReview] = useState(null);
+  const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    api.get('/doctor/stats').then(setStats).catch(console.error);
+    api.get('/doctor/pending-reviews').then(d => setReviews(d.reviews)).catch(console.error);
+  }, []);
+
+  const submitReview = async (reportId, status) => {
+    setSubmitting(true);
+    try {
+      await api.post(`/doctor/review/${reportId}`, { status, notes });
+      setReviews(prev => prev.filter(r => r.report_id !== reportId));
+      setSelectedReview(null);
+      setNotes('');
+      alert(`Report ${status} successfully!`);
+    } catch (err) { alert(err.message); }
+    setSubmitting(false);
+  };
+
+  return (
+    <div className="fade-in">
+      <div className="page-header">
+        <h1 className="page-title">Doctor's Panel — {user.full_name}</h1>
+        <p className="page-subtitle">Review patient predictions and provide clinical feedback</p>
+      </div>
+
+      <div className="stats-grid">
+        {[
+          { label: 'Total Patients', value: stats.total_patients || 0, icon: '👥' },
+          { label: 'Total Predictions', value: stats.total_predictions || 0, icon: '🔬' },
+          { label: 'Pending Reviews', value: stats.pending_reviews || 0, icon: '⏳' },
+          { label: 'Emergency Cases', value: stats.emergency_cases || 0, icon: '🚨' },
+        ].map((s, i) => (
+          <div key={i} className="stat-card" style={s.icon === '🚨' && s.value > 0 ? { borderColor: 'var(--red)', background: 'var(--red-pale)' } : {}}>
+            <div className="stat-icon">{s.icon}</div>
+            <div className="stat-value" style={s.icon === '🚨' && s.value > 0 ? { color: 'var(--red)' } : {}}>{s.value}</div>
+            <div className="stat-label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid-2">
+        {/* Pending Reviews */}
+        <div className="card">
+          <div className="card-header">
+            <span className="card-title">Pending Reviews</span>
+            <span className="badge badge-high">{reviews.length}</span>
+          </div>
+
+          {reviews.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '32px', color: 'var(--gray-400)' }}>
+              <div style={{ fontSize: 36 }}>✅</div>
+              <p style={{ marginTop: 8, fontSize: 13 }}>All caught up! No pending reviews.</p>
+            </div>
+          ) : (
+            <div style={{ maxHeight: 400, overflowY: 'auto' }}>
+              {reviews.map(r => (
+                <div key={r.report_id}
+                  onClick={() => { setSelectedReview(r); setNotes(''); }}
+                  style={{
+                    padding: '14px',
+                    borderRadius: 8,
+                    border: '1px solid var(--gray-200)',
+                    marginBottom: 8,
+                    cursor: 'pointer',
+                    background: selectedReview?.report_id === r.report_id ? 'var(--blue-faint)' : 'white',
+                    borderColor: selectedReview?.report_id === r.report_id ? 'var(--blue)' : 'var(--gray-200)',
+                    transition: 'all 0.2s',
+                  }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{r.patient_name}</div>
+                      <div style={{ fontSize: 12, color: 'var(--gray-400)', marginTop: 2 }}>{r.patient_email}</div>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-end' }}>
+                      <SeverityBadge severity={r.severity} />
+                      {r.emergency_alert ? <span className="badge badge-high">🚨 Emergency</span> : null}
+                    </div>
+                  </div>
+                  <div style={{ marginTop: 8 }}>
+                    <span style={{ fontWeight: 600, color: 'var(--navy)' }}>{r.top_disease}</span>
+                    <span style={{ color: 'var(--gray-400)', fontSize: 12, marginLeft: 6 }}>({r.top_confidence}%)</span>
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--gray-400)', marginTop: 4 }}>
+                    {new Date(r.created_at).toLocaleDateString()} • {r.report_id}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Review Panel */}
+        <div className="card">
+          <div className="card-header"><span className="card-title">Review Panel</span></div>
+
+          {!selectedReview ? (
+            <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--gray-400)' }}>
+              <div style={{ fontSize: 40 }}>👁</div>
+              <p style={{ marginTop: 8, fontSize: 13 }}>Select a case to review</p>
+            </div>
+          ) : (
+            <div>
+              {selectedReview.emergency_alert === 1 && (
+                <div className="alert alert-error" style={{ marginBottom: 12 }}>
+                  🚨 <strong>Emergency Case</strong> — Requires immediate attention
+                </div>
+              )}
+
+              <div style={{ marginBottom: 16, padding: '12px', background: 'var(--gray-50)', borderRadius: 8 }}>
+                <div style={{ fontSize: 12, color: 'var(--gray-400)', marginBottom: 4 }}>PATIENT SYMPTOMS</div>
+                <p style={{ fontSize: 13, color: 'var(--gray-700)', lineHeight: 1.6 }}>{selectedReview.raw_symptoms}</p>
+              </div>
+
+              <div style={{ marginBottom: 16 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                  <span style={{ fontWeight: 600, color: 'var(--navy)' }}>{selectedReview.top_disease}</span>
+                  <span className="badge badge-blue">{selectedReview.top_confidence}%</span>
+                </div>
+                <SeverityBadge severity={selectedReview.severity} />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Doctor's Notes</label>
+                <textarea
+                  className="form-textarea"
+                  value={notes}
+                  onChange={e => setNotes(e.target.value)}
+                  placeholder="Add clinical notes, diagnosis confirmation, alternative findings, or recommended tests..."
+                  style={{ minHeight: 100 }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: 10 }}>
+                <button
+                  className="btn btn-primary"
+                  style={{ flex: 1, background: 'var(--green)' }}
+                  onClick={() => submitReview(selectedReview.report_id, 'confirmed')}
+                  disabled={submitting}>
+                  {submitting ? <div className="spinner" style={{ width: 14, height: 14 }} /> : '✓'} Confirm
+                </button>
+                <button
+                  className="btn btn-danger"
+                  style={{ flex: 1 }}
+                  onClick={() => submitReview(selectedReview.report_id, 'rejected')}
+                  disabled={submitting}>
+                  ✕ Reject
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Top Diseases Chart */}
+      {stats.top_diseases?.length > 0 && (
+        <div className="card" style={{ marginTop: 20 }}>
+          <div className="card-header"><span className="card-title">📊 Top Predicted Diseases</span></div>
+          {stats.top_diseases.map((d, i) => {
+            const maxCount = stats.top_diseases[0].count;
+            return (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                <div style={{ fontSize: 13, width: 180, fontWeight: 600, color: 'var(--navy)' }}>{d.top_disease}</div>
+                <div style={{ flex: 1, height: 8, background: 'var(--gray-100)', borderRadius: 4, overflow: 'hidden' }}>
+                  <div style={{ height: '100%', width: `${(d.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, var(--blue), var(--teal))', borderRadius: 4 }} />
+                </div>
+                <div style={{ fontSize: 13, color: 'var(--gray-500)', width: 30, textAlign: 'right' }}>{d.count}</div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Profile Page
+// ─────────────────────────────────────────────────────────────
+function ProfilePage({ user, setUser }) {
+  const [form, setForm] = useState({ full_name: user.full_name, phone: user.phone || '', gender: user.gender || '', date_of_birth: user.date_of_birth || '' });
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState('');
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const data = await api.put('/auth/profile', form);
+      setUser(data.user);
+      localStorage.setItem('healthai_user', JSON.stringify(data.user));
+      setMsg('Profile updated successfully!');
+    } catch (err) { setMsg('Error: ' + err.message); }
+    setSaving(false);
+    setTimeout(() => setMsg(''), 3000);
+  };
+
+  return (
+    <div className="fade-in">
+      <div className="page-header">
+        <h1 className="page-title">👤 My Profile</h1>
+        <p className="page-subtitle">Manage your personal information</p>
+      </div>
+
+      <div className="card" style={{ maxWidth: 600 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 24, paddingBottom: 20, borderBottom: '1px solid var(--gray-100)' }}>
+          <div className="user-avatar" style={{ width: 56, height: 56, fontSize: 22 }}>
+            {user.full_name.charAt(0)}
+          </div>
+          <div>
+            <div style={{ fontFamily: 'DM Serif Display, serif', fontSize: 20, color: 'var(--navy)' }}>{user.full_name}</div>
+            <div style={{ fontSize: 13, color: 'var(--gray-500)' }}>{user.email}</div>
+            <span className={`badge ${user.role === 'doctor' ? 'badge-blue' : 'badge-low'}`} style={{ marginTop: 4 }}>
+              {user.role === 'doctor' ? '👨‍⚕️ Doctor' : '👤 Patient'}
+            </span>
+          </div>
+        </div>
+
+        {msg && (
+          <div className={`alert ${msg.includes('Error') ? 'alert-error' : 'alert-success'}`}>{msg}</div>
+        )}
+
+        <div className="grid-2">
+          <div className="form-group">
+            <label className="form-label">Full Name</label>
+            <input className="form-input" value={form.full_name} onChange={e => setForm(p => ({ ...p, full_name: e.target.value }))} />
+          </div>
+          <div className="form-group">
+            <label className="form-label">Phone Number</label>
+            <input className="form-input" value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} />
+          </div>
+          <div className="form-group">
+            <label className="form-label">Gender</label>
+            <select className="form-select" value={form.gender} onChange={e => setForm(p => ({ ...p, gender: e.target.value }))}>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div className="form-group">
+            <label className="form-label">Date of Birth</label>
+            <input type="date" className="form-input" value={form.date_of_birth} onChange={e => setForm(p => ({ ...p, date_of_birth: e.target.value }))} />
+          </div>
+        </div>
+
+        <div style={{ padding: '12px 0', borderTop: '1px solid var(--gray-100)', marginTop: 4, fontSize: 12, color: 'var(--gray-400)' }}>
+          Email: {user.email} (cannot be changed)
+        </div>
+
+        <button className="btn btn-primary" style={{ marginTop: 12 }} onClick={handleSave} disabled={saving}>
+          {saving ? <><div className="spinner" style={{ width: 14, height: 14 }} /> Saving...</> : '💾 Save Changes'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Auth Page (Login / Register)
+// ─────────────────────────────────────────────────────────────
+function AuthPage() {
+  const { login, register } = useAuth();
+  const [mode, setMode] = useState('login');
+  const [role, setRole] = useState('patient');
+  const [form, setForm] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const f = (field) => form[field] || '';
+  const set = (field, val) => setForm(p => ({ ...p, [field]: val }));
+
+  const handleSubmit = async () => {
+    setError('');
+    setLoading(true);
+    try {
+      if (mode === 'login') {
+        await login(f('email'), f('password'));
+      } else {
+        await register({ ...form, role });
+      }
+    } catch (err) {
+      setError(err.message);
+    }
+    setLoading(false);
+  };
+
+  const handleKeyDown = (e) => { if (e.key === 'Enter') handleSubmit(); };
+
+  const fillDemo = (demoRole) => {
+    setMode('login');
+    if (demoRole === 'patient') setForm({ email: 'patient@demo.com', password: 'patient123' });
+    else setForm({ email: 'doctor@demo.com', password: 'doctor123' });
+  };
+
+  return (
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-logo">
+          <div className="auth-logo-icon">🩺</div>
+          <h1 className="auth-title">HealthAI</h1>
+          <p className="auth-subtitle">AI-Powered Disease Prediction System</p>
+        </div>
+
+        <div className="role-tabs">
+          <button className={`role-tab ${mode === 'login' ? 'active' : ''}`} onClick={() => setMode('login')}>Sign In</button>
+          <button className={`role-tab ${mode === 'register' ? 'active' : ''}`} onClick={() => setMode('register')}>Register</button>
+        </div>
+
+        {mode === 'register' && (
+          <>
+            <div style={{ marginBottom: 16 }}>
+              <label className="form-label">I am a</label>
+              <div className="role-tabs" style={{ marginBottom: 0 }}>
+                <button className={`role-tab ${role === 'patient' ? 'active' : ''}`} onClick={() => setRole('patient')}>👤 Patient</button>
+                <button className={`role-tab ${role === 'doctor' ? 'active' : ''}`} onClick={() => setRole('doctor')}>👨‍⚕️ Doctor</button>
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Full Name</label>
+              <input className="form-input" placeholder="Your full name" value={f('full_name')} onChange={e => set('full_name', e.target.value)} onKeyDown={handleKeyDown} />
+            </div>
+            {role === 'doctor' && (
+              <div className="grid-2">
+                <div className="form-group">
+                  <label className="form-label">License No.</label>
+                  <input className="form-input" placeholder="MCI-XXXX" value={f('license_number')} onChange={e => set('license_number', e.target.value)} />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Specialization</label>
+                  <input className="form-input" placeholder="e.g. General Medicine" value={f('specialization')} onChange={e => set('specialization', e.target.value)} />
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        <div className="form-group">
+          <label className="form-label">Email Address</label>
+          <input className="form-input" type="email" placeholder="you@example.com" value={f('email')} onChange={e => set('email', e.target.value)} onKeyDown={handleKeyDown} />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label">Password</label>
+          <input className="form-input" type="password" placeholder="••••••••" value={f('password')} onChange={e => set('password', e.target.value)} onKeyDown={handleKeyDown} />
+        </div>
+
+        {error && <div className="alert alert-error">{error}</div>}
+
+        <button className="btn btn-primary btn-full btn-lg" onClick={handleSubmit} disabled={loading}>
+          {loading ? <><div className="spinner" /> {mode === 'login' ? 'Signing in...' : 'Creating account...'}</> :
+           mode === 'login' ? '🔐 Sign In' : '✨ Create Account'}
+        </button>
+
+        <div className="divider"><span>or try demo accounts</span></div>
+
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button className="btn btn-outline btn-sm" style={{ flex: 1 }} onClick={() => fillDemo('patient')}>👤 Demo Patient</button>
+          <button className="btn btn-outline btn-sm" style={{ flex: 1 }} onClick={() => fillDemo('doctor')}>👨‍⚕️ Demo Doctor</button>
+        </div>
+
+        <div style={{ marginTop: 16, padding: '12px', background: 'var(--orange-pale)', borderRadius: 8, fontSize: 11, color: '#78350f', lineHeight: 1.5 }}>
+          ⚠️ <strong>Medical Disclaimer:</strong> HealthAI is a decision-support tool only and does NOT replace professional medical diagnosis.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Sidebar Navigation
+// ─────────────────────────────────────────────────────────────
+function Sidebar({ user, currentPage, setPage, onLogout }) {
+  const patientNav = [
+    { id: 'dashboard', icon: '📊', label: 'Dashboard' },
+    { id: 'predict', icon: '🔬', label: 'Predict Disease' },
+    { id: 'history', icon: '📋', label: 'My History' },
+    { id: 'profile', icon: '👤', label: 'Profile' },
+  ];
+
+  const doctorNav = [
+    { id: 'dashboard', icon: '📊', label: 'Dashboard' },
+    { id: 'reviews', icon: '👁', label: 'Review Cases' },
+    { id: 'patients', icon: '👥', label: 'Patients' },
+    { id: 'profile', icon: '👤', label: 'Profile' },
+  ];
+
+  const navItems = user.role === 'doctor' ? doctorNav : patientNav;
+
+  return (
+    <nav className="sidebar">
+      <div className="sidebar-logo">
+        <div className="logo-mark">
+          <div className="logo-icon">🩺</div>
+          <div>
+            <div className="logo-text">HealthAI</div>
+            <div className="logo-sub">Disease Prediction</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="sidebar-nav">
+        <div className="nav-section-label">Navigation</div>
+        {navItems.map(item => (
+          <button
+            key={item.id}
+            className={`nav-item ${currentPage === item.id ? 'active' : ''}`}
+            onClick={() => setPage(item.id)}>
+            <span className="nav-item-icon">{item.icon}</span>
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="sidebar-footer">
+        <div className="user-card">
+          <div className="user-avatar">{user.full_name.charAt(0)}</div>
+          <div className="user-info">
+            <div className="user-name">{user.full_name}</div>
+            <div className="user-role">{user.role}</div>
+          </div>
+          <button className="logout-btn" onClick={onLogout} title="Logout">⇥</button>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Patients List Page (Doctor)
+// ─────────────────────────────────────────────────────────────
+function PatientsPage() {
+  const [patients, setPatients] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    api.get('/doctor/patients').then(d => setPatients(d.patients)).catch(console.error).finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <div style={{ display: 'flex', justifyContent: 'center', padding: 60 }}><div className="spinner spinner-dark" style={{ width: 32, height: 32 }} /></div>;
+
+  return (
+    <div className="fade-in">
+      <div className="page-header">
+        <h1 className="page-title">👥 Patient Management</h1>
+        <p className="page-subtitle">All registered patients and their prediction history</p>
+      </div>
+
+      <div className="card">
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Total Predictions</th>
+                <th>Last Prediction</th>
+                <th>Registered</th>
+              </tr>
+            </thead>
+            <tbody>
+              {patients.length === 0 ? (
+                <tr><td colSpan="6" style={{ textAlign: 'center', padding: '32px', color: 'var(--gray-400)' }}>No patients found</td></tr>
+              ) : patients.map(p => (
+                <tr key={p.id}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--blue-pale)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 13, color: 'var(--blue)', flexShrink: 0 }}>
+                        {p.full_name.charAt(0)}
+                      </div>
+                      <div>
+                        <div style={{ fontWeight: 600, fontSize: 13 }}>{p.full_name}</div>
+                        <div style={{ fontSize: 11, color: 'var(--gray-400)' }}>{p.email}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{p.gender || '—'}</td>
+                  <td>{p.phone || '—'}</td>
+                  <td><span className="badge badge-blue">{p.total_predictions}</span></td>
+                  <td style={{ fontSize: 12, color: 'var(--gray-400)' }}>
+                    {p.last_prediction ? new Date(p.last_prediction).toLocaleDateString() : 'Never'}
+                  </td>
+                  <td style={{ fontSize: 12, color: 'var(--gray-400)' }}>
+                    {new Date(p.created_at).toLocaleDateString()}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Main App Shell
+// ─────────────────────────────────────────────────────────────
+function AppShell() {
+  const { user, loading, logout, login } = useAuth();
+  const [page, setPage] = useState('dashboard');
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    if (user) setCurrentUser(user);
+  }, [user]);
+
+  if (loading) return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: 'var(--navy)' }}>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 48, marginBottom: 16 }}>🩺</div>
+        <div style={{ fontFamily: 'DM Serif Display, serif', fontSize: 24, color: 'white', marginBottom: 12 }}>HealthAI</div>
+        <div className="spinner" style={{ margin: '0 auto' }} />
+      </div>
+    </div>
+  );
+
+  if (!user) return <AuthPage />;
+
+  const renderPage = () => {
+    if (user.role === 'doctor') {
+      switch (page) {
+        case 'dashboard': return <DoctorDashboard user={currentUser || user} />;
+        case 'reviews': return <DoctorDashboard user={currentUser || user} />;
+        case 'patients': return <PatientsPage />;
+        case 'profile': return <ProfilePage user={currentUser || user} setUser={setCurrentUser} />;
+        default: return <DoctorDashboard user={currentUser || user} />;
+      }
+    } else {
+      switch (page) {
+        case 'dashboard': return <PatientDashboard user={currentUser || user} setPage={setPage} />;
+        case 'predict': return <PredictPage />;
+        case 'history': return <HistoryPage />;
+        case 'profile': return <ProfilePage user={currentUser || user} setUser={setCurrentUser} />;
+        default: return <PatientDashboard user={currentUser || user} setPage={setPage} />;
+      }
+    }
+  };
+
+  return (
+    <div className="app-layout">
+      <Sidebar user={currentUser || user} currentPage={page} setPage={setPage} onLogout={logout} />
+      <main className="main-content">
+        {renderPage()}
+      </main>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Root
+// ─────────────────────────────────────────────────────────────
+function App() {
+  return (
+    <AuthProvider>
+      <AppShell />
+    </AuthProvider>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

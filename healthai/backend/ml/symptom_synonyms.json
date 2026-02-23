@@ -1,0 +1,355 @@
+{
+  "runny nose": [
+    "runny nose",
+    "nasal discharge",
+    "rhinorrhea",
+    "dripping nose",
+    "nose running",
+    "mucus from nose"
+  ],
+  "fever": [
+    "fever",
+    "high temperature",
+    "pyrexia",
+    "febrile",
+    "hot body",
+    "elevated temperature",
+    "temperature"
+  ],
+  "high fever": [
+    "high fever",
+    "very high temperature",
+    "burning up",
+    "high temperature",
+    "104 degrees"
+  ],
+  "cough": [
+    "cough",
+    "coughing",
+    "dry cough",
+    "mild cough"
+  ],
+  "persistent cough": [
+    "persistent cough",
+    "cough for weeks",
+    "chronic cough",
+    "ongoing cough",
+    "cough not going away"
+  ],
+  "productive cough": [
+    "productive cough",
+    "cough with phlegm",
+    "wet cough",
+    "phlegm cough",
+    "mucus cough"
+  ],
+  "dry cough": [
+    "dry cough",
+    "non productive cough",
+    "hacking cough"
+  ],
+  "sore throat": [
+    "sore throat",
+    "throat pain",
+    "painful swallowing",
+    "throat hurts",
+    "scratchy throat",
+    "pharyngitis"
+  ],
+  "headache": [
+    "headache",
+    "head pain",
+    "head ache",
+    "cephalgia",
+    "head hurts",
+    "pain in head"
+  ],
+  "severe headache": [
+    "severe headache",
+    "extreme headache",
+    "very bad headache",
+    "splitting headache",
+    "thunderclap headache"
+  ],
+  "fatigue": [
+    "fatigue",
+    "tired",
+    "tiredness",
+    "exhaustion",
+    "weakness",
+    "lethargy",
+    "no energy",
+    "feeling weak"
+  ],
+  "nausea": [
+    "nausea",
+    "nauseous",
+    "feeling sick",
+    "queasy",
+    "sick to stomach",
+    "want to vomit"
+  ],
+  "vomiting": [
+    "vomiting",
+    "vomit",
+    "throwing up",
+    "puking",
+    "emesis"
+  ],
+  "diarrhea": [
+    "diarrhea",
+    "diarrhoea",
+    "loose stools",
+    "watery stools",
+    "loose motions",
+    "frequent stools"
+  ],
+  "abdominal pain": [
+    "abdominal pain",
+    "stomach pain",
+    "tummy ache",
+    "belly pain",
+    "stomach ache",
+    "gut pain",
+    "stomach cramps"
+  ],
+  "chest pain": [
+    "chest pain",
+    "chest tightness",
+    "chest discomfort",
+    "chest pressure",
+    "sternum pain"
+  ],
+  "shortness of breath": [
+    "shortness of breath",
+    "difficulty breathing",
+    "breathlessness",
+    "dyspnea",
+    "can not breathe",
+    "trouble breathing",
+    "labored breathing"
+  ],
+  "joint pain": [
+    "joint pain",
+    "arthralgia",
+    "joint ache",
+    "pain in joints",
+    "aching joints"
+  ],
+  "muscle pain": [
+    "muscle pain",
+    "myalgia",
+    "muscle ache",
+    "muscle soreness",
+    "body aches",
+    "aching muscles"
+  ],
+  "rash": [
+    "rash",
+    "skin rash",
+    "skin eruption",
+    "spots on skin",
+    "skin spots"
+  ],
+  "itching": [
+    "itching",
+    "pruritus",
+    "itchy skin",
+    "skin itch",
+    "itchy"
+  ],
+  "dizziness": [
+    "dizziness",
+    "dizzy",
+    "vertigo",
+    "lightheaded",
+    "spinning sensation"
+  ],
+  "blurred vision": [
+    "blurred vision",
+    "vision problems",
+    "fuzzy vision",
+    "poor vision",
+    "vision blur"
+  ],
+  "frequent urination": [
+    "frequent urination",
+    "polyuria",
+    "urinating often",
+    "peeing often",
+    "increased urination"
+  ],
+  "weight loss": [
+    "weight loss",
+    "losing weight",
+    "unexplained weight loss",
+    "dropping weight"
+  ],
+  "sweating": [
+    "sweating",
+    "excessive sweating",
+    "profuse sweating",
+    "night sweats",
+    "hyperhidrosis"
+  ],
+  "chills": [
+    "chills",
+    "shivering",
+    "rigor",
+    "feeling cold",
+    "goosebumps"
+  ],
+  "loss of appetite": [
+    "loss of appetite",
+    "no appetite",
+    "anorexia",
+    "not hungry",
+    "do not want to eat"
+  ],
+  "sneezing": [
+    "sneezing",
+    "frequent sneezing",
+    "sneezes"
+  ],
+  "blood in cough": [
+    "blood in cough",
+    "coughing blood",
+    "hemoptysis",
+    "bloody sputum"
+  ],
+  "wheezing": [
+    "wheezing",
+    "whistling breath",
+    "noisy breathing",
+    "breathing sound"
+  ],
+  "pale skin": [
+    "pale skin",
+    "pallor",
+    "paleness",
+    "light skin",
+    "whitish skin"
+  ],
+  "yellow skin": [
+    "yellow skin",
+    "jaundice",
+    "yellowing",
+    "yellowish skin",
+    "skin turned yellow"
+  ],
+  "yellow eyes": [
+    "yellow eyes",
+    "yellowing of eyes",
+    "scleral icterus",
+    "white part of eyes yellow"
+  ],
+  "dark urine": [
+    "dark urine",
+    "brown urine",
+    "tea colored urine",
+    "dark colored urine"
+  ],
+  "nasal congestion": [
+    "nasal congestion",
+    "blocked nose",
+    "stuffy nose",
+    "congested nose",
+    "stuffed up"
+  ],
+  "loss of smell": [
+    "loss of smell",
+    "anosmia",
+    "cannot smell",
+    "no smell",
+    "smell gone"
+  ],
+  "loss of taste": [
+    "loss of taste",
+    "ageusia",
+    "cannot taste",
+    "no taste",
+    "taste gone"
+  ],
+  "body aches": [
+    "body aches",
+    "whole body pain",
+    "generalized pain",
+    "aching all over"
+  ],
+  "tingling": [
+    "tingling",
+    "pins and needles",
+    "numbness",
+    "tingling sensation"
+  ],
+  "cold hands": [
+    "cold hands",
+    "cold extremities",
+    "cold feet",
+    "cold limbs"
+  ],
+  "dry skin": [
+    "dry skin",
+    "skin dryness",
+    "flaky skin",
+    "rough skin"
+  ],
+  "hair loss": [
+    "hair loss",
+    "alopecia",
+    "losing hair",
+    "hair fall"
+  ],
+  "constipation": [
+    "constipation",
+    "unable to pass stool",
+    "hard stool",
+    "no bowel movement"
+  ],
+  "depression": [
+    "depression",
+    "feeling depressed",
+    "sad",
+    "low mood",
+    "hopeless"
+  ],
+  "confusion": [
+    "confusion",
+    "confused",
+    "disoriented",
+    "mental cloudiness",
+    "cognitive impairment"
+  ],
+  "burning urination": [
+    "burning urination",
+    "burning pee",
+    "dysuria",
+    "painful urination",
+    "pain when urinating"
+  ],
+  "skin blisters": [
+    "blisters",
+    "fluid filled blisters",
+    "vesicles",
+    "blistering"
+  ],
+  "rapid heartbeat": [
+    "rapid heartbeat",
+    "palpitations",
+    "fast heart rate",
+    "tachycardia",
+    "heart racing"
+  ],
+  "pain radiating to arm": [
+    "pain in arm",
+    "arm pain radiating",
+    "left arm pain",
+    "pain shooting to arm"
+  ],
+  "watery eyes": [
+    "watery eyes",
+    "teary eyes",
+    "eye discharge",
+    "excessive tearing"
+  ]
+}

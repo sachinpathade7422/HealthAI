@@ -1,0 +1,614 @@
+{
+  "Common Cold": {
+    "symptoms": [
+      "runny nose",
+      "sneezing",
+      "sore throat",
+      "mild cough",
+      "nasal congestion",
+      "mild fever",
+      "fatigue",
+      "watery eyes",
+      "headache"
+    ],
+    "severity": "Low",
+    "precautions": [
+      "Rest and stay hydrated with warm fluids",
+      "Use saline nasal drops to relieve congestion",
+      "Take OTC cold medications if needed",
+      "Avoid close contact with others to prevent spread",
+      "Gargle warm salt water for sore throat"
+    ],
+    "home_care": true,
+    "emergency_signs": []
+  },
+  "Influenza (Flu)": {
+    "symptoms": [
+      "high fever",
+      "body aches",
+      "muscle pain",
+      "severe fatigue",
+      "headache",
+      "dry cough",
+      "chills",
+      "sore throat",
+      "vomiting",
+      "loss of appetite"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Rest completely and stay hydrated",
+      "Take antiviral medication if prescribed within 48 hours",
+      "Use fever-reducing medications (paracetamol/ibuprofen)",
+      "Isolate to prevent spread",
+      "Seek medical attention if symptoms worsen"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "difficulty breathing",
+      "persistent chest pain",
+      "confusion",
+      "severe vomiting"
+    ]
+  },
+  "COVID-19": {
+    "symptoms": [
+      "fever",
+      "dry cough",
+      "fatigue",
+      "loss of taste",
+      "loss of smell",
+      "shortness of breath",
+      "body aches",
+      "headache",
+      "sore throat",
+      "nasal congestion",
+      "diarrhea"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Isolate immediately and get tested",
+      "Monitor oxygen saturation levels",
+      "Rest and stay hydrated",
+      "Follow local health authority guidelines",
+      "Seek emergency care if breathing difficulty occurs"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "shortness of breath",
+      "persistent chest pain",
+      "confusion",
+      "bluish lips",
+      "inability to wake up"
+    ]
+  },
+  "Pneumonia": {
+    "symptoms": [
+      "high fever",
+      "productive cough",
+      "chest pain",
+      "shortness of breath",
+      "rapid breathing",
+      "chills",
+      "fatigue",
+      "confusion",
+      "loss of appetite",
+      "nausea"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Seek immediate medical attention",
+      "Complete the full course of antibiotics if prescribed",
+      "Rest with head elevated",
+      "Use humidifier to ease breathing",
+      "Monitor temperature regularly"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "severe breathing difficulty",
+      "bluish lips",
+      "confusion",
+      "high persistent fever",
+      "chest pain"
+    ]
+  },
+  "Tuberculosis": {
+    "symptoms": [
+      "persistent cough",
+      "blood in cough",
+      "weight loss",
+      "night sweats",
+      "fever",
+      "fatigue",
+      "loss of appetite",
+      "chest pain",
+      "coughing for weeks"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Seek immediate medical evaluation",
+      "Complete full TB treatment course (6-9 months)",
+      "Cover mouth when coughing",
+      "Ensure good ventilation in living spaces",
+      "Isolate until non-infectious"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "coughing blood",
+      "severe chest pain",
+      "difficulty breathing"
+    ]
+  },
+  "Hypertension": {
+    "symptoms": [
+      "headache",
+      "dizziness",
+      "blurred vision",
+      "shortness of breath",
+      "chest pain",
+      "nosebleed",
+      "irregular heartbeat",
+      "fatigue",
+      "confusion",
+      "blood in urine"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Monitor blood pressure regularly",
+      "Reduce salt intake",
+      "Exercise regularly (with doctor approval)",
+      "Avoid smoking and limit alcohol",
+      "Take prescribed medications consistently"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "severe headache",
+      "vision changes",
+      "chest pain",
+      "difficulty speaking",
+      "sudden numbness"
+    ]
+  },
+  "Diabetes Type 2": {
+    "symptoms": [
+      "frequent urination",
+      "excessive thirst",
+      "blurred vision",
+      "slow healing wounds",
+      "fatigue",
+      "weight loss",
+      "tingling hands",
+      "tingling feet",
+      "frequent infections",
+      "dark skin patches"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Monitor blood sugar levels regularly",
+      "Follow a low-sugar, balanced diet",
+      "Exercise regularly",
+      "Take medications as prescribed",
+      "Regular foot and eye check-ups"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "very high blood sugar",
+      "confusion",
+      "unconsciousness",
+      "fruity breath odor"
+    ]
+  },
+  "Asthma": {
+    "symptoms": [
+      "wheezing",
+      "shortness of breath",
+      "chest tightness",
+      "coughing at night",
+      "difficulty breathing",
+      "rapid breathing",
+      "anxiety",
+      "fatigue during exercise"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Always carry rescue inhaler",
+      "Avoid known triggers (dust, pollen, smoke)",
+      "Use prescribed controller medication daily",
+      "Monitor peak flow readings",
+      "Create an asthma action plan with doctor"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "severe shortness of breath",
+      "inhaler not helping",
+      "bluish lips",
+      "difficulty speaking full sentences"
+    ]
+  },
+  "Appendicitis": {
+    "symptoms": [
+      "severe abdominal pain",
+      "pain near navel",
+      "pain moving to lower right abdomen",
+      "nausea",
+      "vomiting",
+      "fever",
+      "loss of appetite",
+      "abdominal swelling",
+      "constipation",
+      "diarrhea"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Seek emergency medical care immediately",
+      "Do not eat or drink anything",
+      "Do not take laxatives or apply heating pad",
+      "Surgery is typically required"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "severe abdominal pain",
+      "fever with abdominal pain",
+      "rigid abdomen"
+    ]
+  },
+  "Migraine": {
+    "symptoms": [
+      "severe headache",
+      "pulsating pain",
+      "pain one side of head",
+      "nausea",
+      "vomiting",
+      "light sensitivity",
+      "sound sensitivity",
+      "visual disturbances",
+      "aura",
+      "fatigue"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Rest in a dark, quiet room",
+      "Apply cold or warm compress to head",
+      "Take prescribed migraine medication early",
+      "Stay hydrated",
+      "Identify and avoid personal triggers"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "sudden worst headache of life",
+      "headache with stiff neck",
+      "headache with confusion",
+      "headache after head injury"
+    ]
+  },
+  "Dengue Fever": {
+    "symptoms": [
+      "high fever",
+      "severe headache",
+      "eye pain",
+      "joint pain",
+      "muscle pain",
+      "skin rash",
+      "nausea",
+      "vomiting",
+      "mild bleeding",
+      "fatigue",
+      "bone pain"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Seek medical attention immediately",
+      "Stay hydrated with fluids",
+      "Use paracetamol only (no aspirin/ibuprofen)",
+      "Monitor platelet count",
+      "Rest and avoid mosquito bites"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "severe abdominal pain",
+      "persistent vomiting",
+      "bleeding gums",
+      "blood in stool",
+      "rapid breathing",
+      "extreme fatigue"
+    ]
+  },
+  "Malaria": {
+    "symptoms": [
+      "cyclical fever",
+      "chills",
+      "sweating",
+      "headache",
+      "nausea",
+      "vomiting",
+      "muscle pain",
+      "fatigue",
+      "rapid breathing",
+      "rapid heart rate",
+      "cough"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Seek immediate medical diagnosis and treatment",
+      "Take full course of antimalarial drugs",
+      "Stay hydrated",
+      "Use mosquito nets and repellents",
+      "Follow up with blood tests"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "confusion",
+      "seizures",
+      "difficulty breathing",
+      "jaundice",
+      "dark urine"
+    ]
+  },
+  "Urinary Tract Infection": {
+    "symptoms": [
+      "burning urination",
+      "frequent urination",
+      "cloudy urine",
+      "strong smelling urine",
+      "pelvic pain",
+      "lower abdominal pain",
+      "blood in urine",
+      "urge to urinate",
+      "fever",
+      "back pain"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Drink plenty of water",
+      "Take prescribed antibiotics completely",
+      "Urinate frequently, do not hold urine",
+      "Avoid irritants like caffeine and alcohol",
+      "Practice good hygiene"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "high fever",
+      "severe back/flank pain",
+      "nausea vomiting with fever",
+      "confusion in elderly"
+    ]
+  },
+  "Gastroenteritis": {
+    "symptoms": [
+      "diarrhea",
+      "vomiting",
+      "nausea",
+      "stomach cramps",
+      "abdominal pain",
+      "fever",
+      "headache",
+      "muscle aches",
+      "loss of appetite",
+      "bloating"
+    ],
+    "severity": "Low",
+    "precautions": [
+      "Stay hydrated with clear fluids and ORS",
+      "Avoid solid foods until vomiting subsides",
+      "Eat bland foods (BRAT diet) when ready",
+      "Rest",
+      "Practice good hand hygiene"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "signs of dehydration",
+      "blood in stool",
+      "severe abdominal pain",
+      "high fever",
+      "symptoms lasting more than 3 days"
+    ]
+  },
+  "Anemia": {
+    "symptoms": [
+      "fatigue",
+      "weakness",
+      "pale skin",
+      "shortness of breath",
+      "dizziness",
+      "cold hands",
+      "cold feet",
+      "headache",
+      "chest pain",
+      "rapid heartbeat",
+      "brittle nails"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Take iron supplements as prescribed",
+      "Eat iron-rich foods (leafy greens, legumes, red meat)",
+      "Include Vitamin C to enhance iron absorption",
+      "Follow up with blood tests",
+      "Identify and treat underlying cause"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "severe shortness of breath",
+      "chest pain",
+      "fainting",
+      "heart palpitations"
+    ]
+  },
+  "Hypothyroidism": {
+    "symptoms": [
+      "fatigue",
+      "weight gain",
+      "cold intolerance",
+      "constipation",
+      "dry skin",
+      "hair loss",
+      "brittle nails",
+      "depression",
+      "slow heartbeat",
+      "muscle weakness",
+      "memory problems"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Take thyroid hormone replacement as prescribed",
+      "Get regular thyroid function tests",
+      "Eat a balanced diet",
+      "Exercise regularly",
+      "Inform all doctors about thyroid condition"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "myxedema coma (rare)",
+      "severe confusion",
+      "low body temperature",
+      "slow breathing"
+    ]
+  },
+  "Chickenpox": {
+    "symptoms": [
+      "itchy rash",
+      "fluid filled blisters",
+      "red spots",
+      "fever",
+      "fatigue",
+      "loss of appetite",
+      "headache",
+      "scabs forming",
+      "rash spreading all over body"
+    ],
+    "severity": "Low",
+    "precautions": [
+      "Isolate to prevent spreading",
+      "Use calamine lotion for itching",
+      "Take antiviral medication if prescribed",
+      "Keep nails trimmed to prevent scratching",
+      "Avoid scratching to prevent scarring"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "rash near eyes",
+      "difficulty breathing",
+      "confusion",
+      "stiff neck",
+      "bacterial infection of blisters"
+    ]
+  },
+  "Typhoid Fever": {
+    "symptoms": [
+      "sustained fever",
+      "weakness",
+      "stomach pain",
+      "headache",
+      "loss of appetite",
+      "diarrhea",
+      "constipation",
+      "rash",
+      "muscle aches",
+      "sweating",
+      "dry cough"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Seek medical attention for antibiotic treatment",
+      "Drink only bottled or boiled water",
+      "Eat only well-cooked food",
+      "Wash hands frequently",
+      "Complete full course of antibiotics"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "intestinal perforation",
+      "internal bleeding",
+      "confusion",
+      "very high fever unresponsive to treatment"
+    ]
+  },
+  "Arthritis": {
+    "symptoms": [
+      "joint pain",
+      "joint swelling",
+      "joint stiffness",
+      "reduced range of motion",
+      "warmth around joints",
+      "redness around joints",
+      "fatigue",
+      "morning stiffness",
+      "difficulty walking",
+      "tender joints"
+    ],
+    "severity": "Medium",
+    "precautions": [
+      "Take prescribed anti-inflammatory medications",
+      "Apply hot and cold therapy",
+      "Do gentle exercises and physiotherapy",
+      "Maintain healthy weight",
+      "Use assistive devices if needed"
+    ],
+    "home_care": true,
+    "emergency_signs": [
+      "sudden severe joint pain",
+      "joint that is hot red and swollen",
+      "fever with joint pain",
+      "inability to move joint"
+    ]
+  },
+  "Jaundice": {
+    "symptoms": [
+      "yellow skin",
+      "yellow eyes",
+      "dark urine",
+      "pale stools",
+      "fatigue",
+      "abdominal pain",
+      "itching",
+      "nausea",
+      "vomiting",
+      "fever",
+      "weight loss"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Seek immediate medical evaluation",
+      "Rest completely",
+      "Stay hydrated",
+      "Avoid alcohol completely",
+      "Follow prescribed diet and medications"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "very high bilirubin",
+      "confusion",
+      "bleeding tendency",
+      "severe abdominal pain"
+    ]
+  },
+  "Heart Disease": {
+    "symptoms": [
+      "chest pain",
+      "chest tightness",
+      "shortness of breath",
+      "fatigue",
+      "irregular heartbeat",
+      "pain radiating to arm",
+      "pain radiating to jaw",
+      "sweating",
+      "nausea",
+      "dizziness"
+    ],
+    "severity": "High",
+    "precautions": [
+      "Call emergency services immediately if chest pain",
+      "Take prescribed medications regularly",
+      "Follow heart-healthy diet",
+      "Exercise as recommended by doctor",
+      "Quit smoking and avoid alcohol"
+    ],
+    "home_care": false,
+    "emergency_signs": [
+      "chest pain",
+      "pain radiating to arm or jaw",
+      "sudden shortness of breath",
+      "sweating with chest discomfort",
+      "fainting"
+    ]
+  }
+}
